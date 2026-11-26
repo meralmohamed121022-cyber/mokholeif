@@ -726,35 +726,199 @@
             color: var(--orange);
         }
 
-        /* Projects Section */
+        /* Projects Section with Mockup Preview & Water Divider */
         .project-card {
-            background: rgba(30, 58, 138, 0.25);
-            backdrop-filter: blur(10px);
-            border-radius: 18px;
-            padding: 2rem;
-            border: 2px solid rgba(245, 158, 11, 0.2);
-            transition: all 0.3s;
-            margin-bottom: 1.5rem;
+            background: rgba(30, 58, 138, 0.22);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 1.8rem;
+            border: 2px solid rgba(245, 158, 11, 0.25);
+            transition: all 0.35s ease;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
         }
 
         .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 45px rgba(245, 158, 11, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 50px rgba(245, 158, 11, 0.35), 0 0 25px rgba(56, 189, 248, 0.2);
             border-color: var(--orange);
         }
 
+        .project-layout-container {
+            display: flex;
+            align-items: stretch;
+            gap: 1.8rem;
+        }
+
+        /* Screenshot Preview Window */
+        .project-preview-col {
+            flex: 0 0 380px;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-mockup-window {
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-mockup-window {
+            border-color: rgba(245, 158, 11, 0.6);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .mockup-header {
+            background: #1e293b;
+            padding: 0.55rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .mockup-url-bar {
+            margin-left: 0.6rem;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 0.2rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-family: monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .mockup-body {
+            position: relative;
+            overflow: hidden;
+            background: #090d16;
+            aspect-ratio: 16 / 10;
+        }
+
+        .mockup-img-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .project-preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left top;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .mockup-img-link:hover .project-preview-img {
+            transform: scale(1.05);
+        }
+
+        .mockup-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mockup-img-link:hover .mockup-overlay {
+            opacity: 1;
+        }
+
+        .mockup-overlay span {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--orange), var(--dark-orange));
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* فاصل مائي بريميوم (Premium Water / Glass Divider) */
+        .project-water-divider {
+            width: 2px;
+            align-self: stretch;
+            position: relative;
+            background: linear-gradient(
+                180deg,
+                rgba(56, 189, 248, 0) 0%,
+                rgba(56, 189, 248, 0.5) 15%,
+                rgba(245, 158, 11, 0.95) 50%,
+                rgba(56, 189, 248, 0.5) 85%,
+                rgba(56, 189, 248, 0) 100%
+            );
+            border-radius: 2px;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5), 0 0 6px rgba(245, 158, 11, 0.4);
+            flex-shrink: 0;
+        }
+
+        .project-water-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 14px 4px rgba(56, 189, 248, 0.95), 0 0 8px 2px rgba(245, 158, 11, 0.9);
+        }
+
+        .project-details-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
         .project-title {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 700;
             color: var(--orange);
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.7rem;
         }
 
         .project-description {
             color: var(--gray);
-            font-size: 1.05rem;
-            line-height: 1.7;
-            margin-bottom: 1.3rem;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
         }
 
         .project-links {
@@ -764,7 +928,7 @@
         }
 
         .project-link {
-            padding: 0.7rem 1.3rem;
+            padding: 0.65rem 1.25rem;
             background: linear-gradient(135deg, var(--orange), var(--dark-orange));
             color: var(--white);
             text-decoration: none;
@@ -774,7 +938,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         .project-link:hover {
@@ -792,12 +956,12 @@
         }
 
         .project-info-col {
-            flex: 1 1 480px;
+            flex: 1 1 320px;
         }
 
         .project-qr-col {
             display: flex;
-            gap: 1rem;
+            gap: 0.9rem;
             align-items: center;
             flex-wrap: wrap;
             justify-content: flex-start;
@@ -812,17 +976,17 @@
             padding: 0.25rem 0.85rem;
             font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 0.7rem;
+            margin-bottom: 0.65rem;
         }
 
         .qr-card-item {
             background: #ffffff;
             border-radius: 14px;
-            padding: 0.5rem;
+            padding: 0.45rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.3rem;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
             border: 2px solid var(--orange);
             transition: all 0.3s ease;
@@ -837,8 +1001,8 @@
         .qr-card-item img {
             border-radius: 8px;
             display: block;
-            width: 105px;
-            height: 105px;
+            width: 100px;
+            height: 100px;
         }
 
         .qr-card-label {
@@ -850,6 +1014,38 @@
             display: flex;
             align-items: center;
             gap: 0.3rem;
+        }
+
+        @media (max-width: 991px) {
+            .project-layout-container {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+
+            .project-preview-col {
+                flex: none;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .project-water-divider {
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(
+                    90deg,
+                    rgba(56, 189, 248, 0) 0%,
+                    rgba(56, 189, 248, 0.5) 15%,
+                    rgba(245, 158, 11, 0.95) 50%,
+                    rgba(56, 189, 248, 0.5) 85%,
+                    rgba(56, 189, 248, 0) 100%
+                );
+                margin: 0.4rem 0;
+            }
+
+            .project-water-divider::after {
+                top: 50%;
+                left: 50%;
+            }
         }
 
         /* Interests Section */
@@ -1500,168 +1696,306 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
 
-                        <!-- 1. MonoPharma (Web & App) -->
+                        <!-- 1. MonoSystem Platform (Web Application & Platform) -->
                         <div class="project-card fade-in">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-layer-group"></i> Web & Mobile Application</span>
-                                    <h3 class="project-title">MonoPharma App & Web</h3>
-                                    <p class="project-description">
-                                        Advanced comprehensive pharmaceutical platform and Android application delivering complete drug monographs, medication guidance, clinical resources, and pharmaceutical databases for healthcare professionals and students.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://monopharma.online/#app" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
-                                        <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> monosystem.vercel.app</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://monosystem.vercel.app/" target="_blank" class="mockup-img-link" title="Open MonoSystem Platform Live">
+                                                <img src="img/monosystem.png" alt="MonoSystem Platform Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://monopharma.online/#app" target="_blank" class="qr-card-item" title="Scan to visit Monopharma Website">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonopharma.online%2F%23app&amp;margin=6" alt="Monopharma Web QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharma.app&amp;margin=6" alt="Monopharma App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-network-wired"></i> Web Application & Platform</span>
+                                            <h3 class="project-title">MonoSystem Platform</h3>
+                                            <p class="project-description">
+                                                The unified core pharmaceutical operations and stock management system. Connects pharmacy branches, manages drug inventory, and handles live dispensary workflows with high speed.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://monosystem.vercel.app/" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://monosystem.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoSystem">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonosystem.vercel.app%2F&amp;margin=6" alt="MonoSystem QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 2. MonoDose (Web & App) -->
+                        <!-- 2. MonoPharma App & Web -->
                         <div class="project-card fade-in">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-calculator"></i> Web & Mobile Application</span>
-                                    <h3 class="project-title">MonoDose (Clinical Dose Calculator)</h3>
-                                    <p class="project-description">
-                                        Accurate clinical dose calculator and pharmaceutical monograph tool. Designed for healthcare practitioners to calculate pediatric and adult doses, renal adjustments, and clinical indications with full precision.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://monodose.vercel.app/" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
-                                        <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> monopharma.online</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://monopharma.online/#app" target="_blank" class="mockup-img-link" title="Open MonoPharma Live">
+                                                <img src="img/monopharma.png" alt="MonoPharma Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://monodose.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoDose Website">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonodose.vercel.app%2F&amp;margin=6" alt="MonoDose Web QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharm.monograph&amp;margin=6" alt="MonoDose App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-layer-group"></i> Web & Mobile Application</span>
+                                            <h3 class="project-title">MonoPharma App & Web</h3>
+                                            <p class="project-description">
+                                                Advanced comprehensive pharmaceutical platform and Android application delivering complete drug monographs, medication guidance, clinical resources, and pharmaceutical databases for healthcare professionals and students.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://monopharma.online/#app" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                                <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://monopharma.online/#app" target="_blank" class="qr-card-item" title="Scan to visit Monopharma Website">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonopharma.online%2F%23app&amp;margin=6" alt="Monopharma Web QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                            <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharma.app&amp;margin=6" alt="Monopharma App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 3. ShareU App -->
+                        <!-- 3. MonoDose (Clinical Dose Calculator) -->
                         <div class="project-card fade-in">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-share-nodes"></i> Android Mobile Application</span>
-                                    <h3 class="project-title">ShareU App</h3>
-                                    <p class="project-description">
-                                        A powerful and lightweight Android mobile application built for seamless, fast, and secure sharing of files, documents, and professional resources across colleagues and devices.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> monodose.vercel.app</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://monodose.vercel.app/" target="_blank" class="mockup-img-link" title="Open MonoDose Live">
+                                                <img src="img/monodose.png" alt="MonoDose Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.shareu.app&amp;margin=6" alt="ShareU App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-calculator"></i> Web & Mobile Application</span>
+                                            <h3 class="project-title">MonoDose (Clinical Dose Calculator)</h3>
+                                            <p class="project-description">
+                                                Accurate clinical dose calculator and pharmaceutical monograph tool. Designed for healthcare practitioners to calculate pediatric and adult doses, renal adjustments, and clinical indications with full precision.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://monodose.vercel.app/" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                                <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://monodose.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoDose Website">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonodose.vercel.app%2F&amp;margin=6" alt="MonoDose Web QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                            <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharm.monograph&amp;margin=6" alt="MonoDose App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 4. MonoTask App -->
+                        <!-- 4. MoDuty Scheduler -->
                         <div class="project-card fade-in">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-tasks"></i> Android Mobile Application</span>
-                                    <h3 class="project-title">MonoTask App</h3>
-                                    <p class="project-description">
-                                        Smart productivity and task management Android application customized for pharmacists and professionals to track duty shifts, daily operations, and workplace checklists efficiently.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> moduty.vercel.app</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://moduty.vercel.app/" target="_blank" class="mockup-img-link" title="Open MoDuty Scheduler Live">
+                                                <img src="img/moduty.png" alt="MoDuty Scheduler Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monotask.app&amp;margin=6" alt="MonoTask App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-calendar-check"></i> Web Application</span>
+                                            <h3 class="project-title">MoDuty Scheduler</h3>
+                                            <p class="project-description">
+                                                Smart pharmacist shift duty and rota scheduling system. Designed to organize work hours, branch duties, emergency shifts, and team rotation with calendar visibility.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://moduty.vercel.app/" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://moduty.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MoDuty">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmoduty.vercel.app%2F&amp;margin=6" alt="MoDuty QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 5. MonoSystem (Web Application) -->
+                        <!-- 5. ShareU App -->
                         <div class="project-card fade-in">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-network-wired"></i> Web Application & Platform</span>
-                                    <h3 class="project-title">MonoSystem Platform</h3>
-                                    <p class="project-description">
-                                        The unified core pharmaceutical operations and stock management system. Connects pharmacy branches, manages drug inventory, and handles live dispensary workflows with high speed.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://monosystem.vercel.app/" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fab fa-google-play"></i> play.google.com/shareu</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="mockup-img-link" title="View ShareU App on Google Play">
+                                                <img src="img/shareu.png" alt="ShareU App Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fab fa-google-play"></i> View on Play Store</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://monosystem.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoSystem">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonosystem.vercel.app%2F&amp;margin=6" alt="MonoSystem QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-share-nodes"></i> Android Mobile Application</span>
+                                            <h3 class="project-title">ShareU App</h3>
+                                            <p class="project-description">
+                                                A powerful and lightweight Android mobile application built for seamless, fast, and secure sharing of files, documents, and professional resources across colleagues and devices.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.shareu.app&amp;margin=6" alt="ShareU App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 6. MoDuty (Web Application) -->
+                        <!-- 6. MonoTask App -->
                         <div class="project-card fade-in">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-calendar-check"></i> Web Application</span>
-                                    <h3 class="project-title">MoDuty Scheduler</h3>
-                                    <p class="project-description">
-                                        Smart pharmacist shift duty and rota scheduling system. Designed to organize work hours, branch duties, emergency shifts, and team rotation with calendar visibility.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://moduty.vercel.app/" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fab fa-google-play"></i> play.google.com/monotask</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="mockup-img-link" title="View MonoTask App on Google Play">
+                                                <img src="img/monotask.png" alt="MonoTask App Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fab fa-google-play"></i> View on Play Store</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://moduty.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MoDuty">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmoduty.vercel.app%2F&amp;margin=6" alt="MoDuty QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-tasks"></i> Android Mobile Application</span>
+                                            <h3 class="project-title">MonoTask App</h3>
+                                            <p class="project-description">
+                                                Smart productivity and task management Android application customized for pharmacists and professionals to track duty shifts, daily operations, and workplace checklists efficiently.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monotask.app&amp;margin=6" alt="MonoTask App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1976,168 +2310,306 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
 
-                        <!-- 1. MonoPharma (Web & App) -->
+                        <!-- 1. MonoSystem Platform (Web Application & Platform) -->
                         <div class="project-card">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-layer-group"></i> Web & Mobile Application</span>
-                                    <h3 class="project-title">MonoPharma App & Web</h3>
-                                    <p class="project-description">
-                                        Advanced comprehensive pharmaceutical platform and Android application delivering complete drug monographs, medication guidance, clinical resources, and pharmaceutical databases for healthcare professionals and students.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://monopharma.online/#app" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
-                                        <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> monosystem.vercel.app</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://monosystem.vercel.app/" target="_blank" class="mockup-img-link" title="Open MonoSystem Platform Live">
+                                                <img src="img/monosystem.png" alt="MonoSystem Platform Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://monopharma.online/#app" target="_blank" class="qr-card-item" title="Scan to visit Monopharma Website">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonopharma.online%2F%23app&amp;margin=6" alt="Monopharma Web QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharma.app&amp;margin=6" alt="Monopharma App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-network-wired"></i> Web Application & Platform</span>
+                                            <h3 class="project-title">MonoSystem Platform</h3>
+                                            <p class="project-description">
+                                                The unified core pharmaceutical operations and stock management system. Connects pharmacy branches, manages drug inventory, and handles live dispensary workflows with high speed.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://monosystem.vercel.app/" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://monosystem.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoSystem">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonosystem.vercel.app%2F&amp;margin=6" alt="MonoSystem QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 2. MonoDose (Web & App) -->
+                        <!-- 2. MonoPharma App & Web -->
                         <div class="project-card">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-calculator"></i> Web & Mobile Application</span>
-                                    <h3 class="project-title">MonoDose (Clinical Dose Calculator)</h3>
-                                    <p class="project-description">
-                                        Accurate clinical dose calculator and pharmaceutical monograph tool. Designed for healthcare practitioners to calculate pediatric and adult doses, renal adjustments, and clinical indications with full precision.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://monodose.vercel.app/" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
-                                        <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> monopharma.online</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://monopharma.online/#app" target="_blank" class="mockup-img-link" title="Open MonoPharma Live">
+                                                <img src="img/monopharma.png" alt="MonoPharma Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://monodose.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoDose Website">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonodose.vercel.app%2F&amp;margin=6" alt="MonoDose Web QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
-                                    <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharm.monograph&amp;margin=6" alt="MonoDose App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-layer-group"></i> Web & Mobile Application</span>
+                                            <h3 class="project-title">MonoPharma App & Web</h3>
+                                            <p class="project-description">
+                                                Advanced comprehensive pharmaceutical platform and Android application delivering complete drug monographs, medication guidance, clinical resources, and pharmaceutical databases for healthcare professionals and students.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://monopharma.online/#app" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                                <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://monopharma.online/#app" target="_blank" class="qr-card-item" title="Scan to visit Monopharma Website">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonopharma.online%2F%23app&amp;margin=6" alt="Monopharma Web QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                            <a href="https://play.google.com/store/apps/details?id=com.monopharma.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharma.app&amp;margin=6" alt="Monopharma App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 3. ShareU App -->
+                        <!-- 3. MonoDose (Clinical Dose Calculator) -->
                         <div class="project-card">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-share-nodes"></i> Android Mobile Application</span>
-                                    <h3 class="project-title">ShareU App</h3>
-                                    <p class="project-description">
-                                        A powerful and lightweight Android mobile application built for seamless, fast, and secure sharing of files, documents, and professional resources across colleagues and devices.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> monodose.vercel.app</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://monodose.vercel.app/" target="_blank" class="mockup-img-link" title="Open MonoDose Live">
+                                                <img src="img/monodose.png" alt="MonoDose Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.shareu.app&amp;margin=6" alt="ShareU App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-calculator"></i> Web & Mobile Application</span>
+                                            <h3 class="project-title">MonoDose (Clinical Dose Calculator)</h3>
+                                            <p class="project-description">
+                                                Accurate clinical dose calculator and pharmaceutical monograph tool. Designed for healthcare practitioners to calculate pediatric and adult doses, renal adjustments, and clinical indications with full precision.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://monodose.vercel.app/" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                                <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://monodose.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoDose Website">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonodose.vercel.app%2F&amp;margin=6" alt="MonoDose Web QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                            <a href="https://play.google.com/store/apps/details?id=com.monopharm.monograph" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monopharm.monograph&amp;margin=6" alt="MonoDose App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 4. MonoTask App -->
+                        <!-- 4. MoDuty Scheduler -->
                         <div class="project-card">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-tasks"></i> Android Mobile Application</span>
-                                    <h3 class="project-title">MonoTask App</h3>
-                                    <p class="project-description">
-                                        Smart productivity and task management Android application customized for pharmacists and professionals to track duty shifts, daily operations, and workplace checklists efficiently.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="project-link">
-                                            <i class="fab fa-google-play"></i>
-                                            Download on Play Store
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fas fa-lock"></i> moduty.vercel.app</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://moduty.vercel.app/" target="_blank" class="mockup-img-link" title="Open MoDuty Scheduler Live">
+                                                <img src="img/moduty.png" alt="MoDuty Scheduler Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fas fa-external-link-alt"></i> Preview Live</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monotask.app&amp;margin=6" alt="MonoTask App QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-calendar-check"></i> Web Application</span>
+                                            <h3 class="project-title">MoDuty Scheduler</h3>
+                                            <p class="project-description">
+                                                Smart pharmacist shift duty and rota scheduling system. Designed to organize work hours, branch duties, emergency shifts, and team rotation with calendar visibility.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://moduty.vercel.app/" target="_blank" class="project-link">
+                                                    <i class="fas fa-globe"></i>
+                                                    Visit Website
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://moduty.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MoDuty">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmoduty.vercel.app%2F&amp;margin=6" alt="MoDuty QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 5. MonoSystem (Web Application) -->
+                        <!-- 5. ShareU App -->
                         <div class="project-card">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-network-wired"></i> Web Application & Platform</span>
-                                    <h3 class="project-title">MonoSystem Platform</h3>
-                                    <p class="project-description">
-                                        The unified core pharmaceutical operations and stock management system. Connects pharmacy branches, manages drug inventory, and handles live dispensary workflows with high speed.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://monosystem.vercel.app/" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fab fa-google-play"></i> play.google.com/shareu</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="mockup-img-link" title="View ShareU App on Google Play">
+                                                <img src="img/shareu.png" alt="ShareU App Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fab fa-google-play"></i> View on Play Store</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://monosystem.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MonoSystem">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmonosystem.vercel.app%2F&amp;margin=6" alt="MonoSystem QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-share-nodes"></i> Android Mobile Application</span>
+                                            <h3 class="project-title">ShareU App</h3>
+                                            <p class="project-description">
+                                                A powerful and lightweight Android mobile application built for seamless, fast, and secure sharing of files, documents, and professional resources across colleagues and devices.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://play.google.com/store/apps/details?id=com.shareu.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.shareu.app&amp;margin=6" alt="ShareU App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 6. MoDuty (Web Application) -->
+                        <!-- 6. MonoTask App -->
                         <div class="project-card">
-                            <div class="project-content-row">
-                                <div class="project-info-col">
-                                    <span class="project-badge"><i class="fas fa-calendar-check"></i> Web Application</span>
-                                    <h3 class="project-title">MoDuty Scheduler</h3>
-                                    <p class="project-description">
-                                        Smart pharmacist shift duty and rota scheduling system. Designed to organize work hours, branch duties, emergency shifts, and team rotation with calendar visibility.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="https://moduty.vercel.app/" target="_blank" class="project-link">
-                                            <i class="fas fa-globe"></i>
-                                            Visit Website
-                                        </a>
+                            <div class="project-layout-container">
+                                <div class="project-preview-col">
+                                    <div class="project-mockup-window">
+                                        <div class="mockup-header">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span class="mockup-url-bar"><i class="fab fa-google-play"></i> play.google.com/monotask</span>
+                                        </div>
+                                        <div class="mockup-body">
+                                            <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="mockup-img-link" title="View MonoTask App on Google Play">
+                                                <img src="img/monotask.png" alt="MonoTask App Preview" class="project-preview-img" loading="lazy">
+                                                <div class="mockup-overlay">
+                                                    <span><i class="fab fa-google-play"></i> View on Play Store</span>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="project-qr-col">
-                                    <a href="https://moduty.vercel.app/" target="_blank" class="qr-card-item" title="Scan to visit MoDuty">
-                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fmoduty.vercel.app%2F&amp;margin=6" alt="MoDuty QR" width="105" height="105">
-                                        <span class="qr-card-label"><i class="fas fa-globe"></i> Website QR</span>
-                                    </a>
+                                <div class="project-water-divider"></div>
+                                <div class="project-details-col">
+                                    <div class="project-content-row">
+                                        <div class="project-info-col">
+                                            <span class="project-badge"><i class="fas fa-tasks"></i> Android Mobile Application</span>
+                                            <h3 class="project-title">MonoTask App</h3>
+                                            <p class="project-description">
+                                                Smart productivity and task management Android application customized for pharmacists and professionals to track duty shifts, daily operations, and workplace checklists efficiently.
+                                            </p>
+                                            <div class="project-links">
+                                                <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="project-link">
+                                                    <i class="fab fa-google-play"></i>
+                                                    Download on Play Store
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="project-qr-col">
+                                            <a href="https://play.google.com/store/apps/details?id=com.monotask.app" target="_blank" class="qr-card-item" title="Scan to download on Google Play">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.monotask.app&amp;margin=6" alt="MonoTask App QR" width="100" height="100">
+                                                <span class="qr-card-label"><i class="fab fa-google-play"></i> App QR</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
